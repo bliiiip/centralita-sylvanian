@@ -22,13 +22,13 @@
     .call-btn { width: 50px; height: 50px; border-radius: 50%; background: #7aa36f; border: 2.5px solid #ffffff; color: white; font-size: 21px; cursor: pointer; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 12px rgba(122, 163, 111, 0.4); }
     .call-btn:active { transform: scale(0.94); }
     .del-btn { background: rgba(255,255,255,0.85); border-radius: 50%; width: 38px; height: 38px; border: none; color: #8c7b6b; font-size: 15px; cursor: pointer; display: flex; justify-content: center; align-items: center; }
-    .call-screen { position: absolute; inset: 0; background-color: rgba(252, 246, 238, 0.9); background-size: cover; background-position: center; display: none; flex-direction: column; justify-content: space-between; align-items: center; padding: 16px 12px 14px; z-index: 10; text-align: center; }
+    .call-screen { position: absolute; inset: 0; background-color: rgba(252, 246, 238, 0.9); background-size: cover; background-position: center; display: none; flex-direction: column; justify-content: space-between; align-items: center; padding: 18px 14px 16px; z-index: 10; text-align: center; }
     .call-screen.active { display: flex; }
-    .call-overlay { position: absolute; inset: 0; background: rgba(255, 250, 244, 0.65); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); z-index: -1; }
-    .call-logo { max-height: 36px; max-width: 82%; object-fit: contain; margin-bottom: 6px; display: none; }
-    .caller-avatar { width: 64px; height: 64px; border-radius: 50%; background: #fff0f3; display: flex; justify-content: center; align-items: center; font-size: 32px; margin-bottom: 6px; border: 3px solid #ffffff; box-shadow: 0 6px 18px rgba(217, 130, 150, 0.25); }
-    .caller-name { font-size: 16px; font-weight: 700; color: #4a3f35; margin-bottom: 4px; }
-    .call-status { font-size: 12px; color: #587d4e; font-weight: 600; padding: 4px 12px; background: rgba(255,255,255,0.88); border-radius: 20px; }
+    .call-overlay { position: absolute; inset: 0; background: rgba(255, 250, 244, 0.62); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); z-index: -1; }
+    .call-logo { max-height: 40px; max-width: 82%; object-fit: contain; margin-bottom: 6px; display: none; }
+    .caller-avatar { width: 66px; height: 66px; border-radius: 50%; background: #fff0f3; display: flex; justify-content: center; align-items: center; font-size: 32px; margin-bottom: 6px; border: 3px solid #ffffff; box-shadow: 0 6px 18px rgba(217, 130, 150, 0.25); }
+    .caller-name { font-size: 17px; font-weight: 700; color: #4a3f35; margin-bottom: 6px; }
+    .call-status { font-size: 13px; color: #587d4e; font-weight: 600; padding: 4px 12px; background: rgba(255,255,255,0.88); border-radius: 20px; }
     .call-status.error { color: #c95b5b; }
     .ext-box { display: none; flex-direction: column; align-items: center; width: 100%; margin: 4px 0; }
     .ext-box.active { display: flex; }
@@ -37,7 +37,7 @@
     .ext-key { width: 35px; height: 35px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); border: 1.5px solid #eadbc8; color: #4a3f35; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; }
     .ext-key:active { background: #f7e6ea; border-color: #e8b4c0; transform: scale(0.92); }
     .ext-key.clear { font-size: 12px; color: #8c7b6b; }
-    .end-btn { width: 50px; height: 50px; border-radius: 50%; background: #e07a8c; border: 2.5px solid #ffffff; color: white; font-size: 21px; cursor: pointer; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 12px rgba(224, 122, 140, 0.4); flex-shrink: 0; }
+    .end-btn { width: 52px; height: 52px; border-radius: 50%; background: #e07a8c; border: 2.5px solid #ffffff; color: white; font-size: 22px; cursor: pointer; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 12px rgba(224, 122, 140, 0.4); flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -116,261 +116,238 @@
       audio: "peluqueria.mp3",
       fondo: "fondo-peluqueria.jpg",
       logo: "logo-peluqueria.png",
-      emoji: "✂️"
+      emoji: "💇🏻‍♀️"
     },
-"695799207": {
-nombre: "¡Has caído! 🕺",
-audio: "rickroll.mp3",
-fondo: "",
-logo: "",
-emoji: "🕺"
-}
-};
-let currentNumber = "", currentExt = "", activeContact = null, waitingForExt = false;
-let audioCtx = null, ringInterval = null, timerInterval = null, callTimeout = null, seconds = 0;
-const displayEl = document.getElementById("display");
-const callScreen = document.getElementById("callScreen");
-const callerTitle = document.getElementById("callerTitle");
-const callerAvatar = document.getElementById("callerAvatar");
-const callLogo = document.getElementById("callLogo");
-const callStatus = document.getElementById("callStatus");
-const clueAudio = document.getElementById("clueAudio");
-const extBox = document.getElementById("extBox");
-const extDisplay = document.getElementById("extDisplay");
-function obtenerFondoHorarioEspana() {
-try {
-const horaEspana = parseInt(new Intl.DateTimeFormat('es-ES', {
-timeZone: 'Europe/Madrid',
-hour: '2-digit',
-hour12: false
-}).format(new Date()), 10);
-return (horaEspana >= 21 || horaEspana < 8) ? FONDO_NOCHE : FONDO_DIA;
-} catch (e) {
-const h = new Date().getHours();
-return (h >= 21 || h < 8) ? FONDO_NOCHE : FONDO_DIA;
-}
-}
-function aplicarFondoGeneral() {
-const fondoActual = obtenerFondoHorarioEspana();
-document.body.style.backgroundImage = "url('" + fondoActual + "')";
-return fondoActual;
-}
-aplicarFondoGeneral();
-setInterval(aplicarFondoGeneral, 60000);
-function playTone(f1, f2, d) {
-try {
-if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-if (audioCtx.state === "suspended") audioCtx.resume();
-const o1 = audioCtx.createOscillator(), o2 = audioCtx.createOscillator(), g = audioCtx.createGain();
-o1.frequency.value = f1; o2.frequency.value = f2; g.gain.value = 0.08;
-o1.connect(g); o2.connect(g); g.connect(audioCtx.destination);
-o1.start(); o2.start();
-setTimeout(function() { o1.stop(); o2.stop(); }, d);
-} catch (e) {}
-}
-function playDtmfDigit(d) {
-let f1 = 697, f2 = 1209;
-if (d === "2") { f1 = 697; f2 = 1336; }
-else if (d === "3") { f1 = 697; f2 = 1477; }
-else if (d === "4") { f1 = 770; f2 = 1209; }
-else if (d === "5") { f1 = 770; f2 = 1336; }
-else if (d === "6") { f1 = 770; f2 = 1477; }
-else if (d === "7") { f1 = 852; f2 = 1209; }
-else if (d === "8") { f1 = 852; f2 = 1336; }
-else if (d === "9") { f1 = 852; f2 = 1477; }
-else if (d === "*") { f1 = 941; f2 = 1209; }
-else if (d === "0") { f1 = 941; f2 = 1336; }
-else if (d === "#") { f1 = 941; f2 = 1477; }
-playTone(f1, f2, 110);
-}
-function animarBoton(el, esTecla) {
-if (!el) return;
-el.style.transform = "scale(0.92)";
-if (esTecla) { el.style.background = "#f7e6ea"; el.style.borderColor = "#e8b4c0"; }
-setTimeout(function() {
-el.style.transform = "";
-if (esTecla) { el.style.background = ""; el.style.borderColor = ""; }
-}, 140);
-}
-function press(d) {
-if (currentNumber.length >= 12) return;
-currentNumber += d;
-displayEl.textContent = currentNumber;
-animarBoton(document.querySelector('.key[data-key="' + d + '"]'), true);
-playDtmfDigit(d);
-}
-function del() {
-currentNumber = currentNumber.slice(0, -1);
-displayEl.textContent = currentNumber;
-animarBoton(document.getElementById("delBtn"), false);
-}
-function startCall() {
-if (!currentNumber) return;
-animarBoton(document.getElementById("callBtn"), false);
-const contacto = AGENDA[currentNumber];
-activeContact = contacto || null;
-waitingForExt = false;
-extBox.classList.remove("active");
-callerAvatar.style.display = "flex";
-if (contacto) { clueAudio.src = contacto.audio; clueAudio.load(); }
-const fondoActual = obtenerFondoHorarioEspana();
-callScreen.style.backgroundImage = "url('" + fondoActual + "')";
-callLogo.style.display = "none";
-callerAvatar.textContent = contacto ? contacto.emoji : "📞";
-callScreen.classList.add("active");
-callStatus.classList.remove("error");
-callerTitle.textContent = currentNumber;
-callStatus.textContent = "Llamando...";
-playTone(425, 425, 800);
-ringInterval = setInterval(function() { playTone(425, 425, 800); }, 2500);
-callTimeout = setTimeout(function() {
-clearInterval(ringInterval);
-if (contacto) { connectStore(contacto); }
-else {
-callStatus.textContent = "Este número no pertenece a ningún lugar de la aldea";
-callStatus.classList.add("error");
-playTone(425, 425, 300);
-setTimeout(endCall, 2500);
-}
-}, 3000);
-}
-function startCallTimer() {
-clearInterval(timerInterval);
-seconds = 0;
-callStatus.classList.remove("error");
-callStatus.textContent = "00:00";
-timerInterval = setInterval(function() {
-seconds++;
-const min = String(Math.floor(seconds / 60)).padStart(2, "0");
-const sec = String(seconds % 60).padStart(2, "0");
-callStatus.textContent = min + ":" + sec;
-}, 1000);
-}
-function connectStore(contacto) {
-if (contacto.fondo) {
-callScreen.style.backgroundImage = "url('" + contacto.fondo + "')";
-document.body.style.backgroundImage = "url('" + contacto.fondo + "')";
-}
-if (contacto.logo) {
-callLogo.src = contacto.logo;
-callLogo.style.display = "block";
-}
-callerTitle.textContent = contacto.nombre;
-clueAudio.currentTime = 0;
-const p = clueAudio.play();
-if (p !== undefined) {
-p.then(function() {
-startCallTimer();
-clueAudio.onended = function() {
-clearInterval(timerInterval);
-if (contacto.extensiones && Object.keys(contacto.extensiones).length > 0) {
-mostrarTecladoExtension();
-} else {
-setTimeout(endCall, 1000);
-}
-};
-}).catch(function() {
-callStatus.textContent = "Error: No se encuentra " + contacto.audio;
-callStatus.classList.add("error");
-});
-}
-}
-function mostrarTecladoExtension() {
-waitingForExt = true;
-currentExt = "";
-extDisplay.textContent = "---";
-callerAvatar.style.display = "none";
-callStatus.classList.remove("error");
-callStatus.textContent = "Marca una extensión...";
-extBox.classList.add("active");
-}
-function pressExt(d) {
-if (!waitingForExt || currentExt.length >= 4) return;
-playDtmfDigit(d);
-currentExt += d;
-extDisplay.textContent = currentExt;
-if (activeContact && activeContact.extensiones && activeContact.extensiones[currentExt]) {
-setTimeout(function() {
-reproducirExtension(activeContact.extensiones[currentExt], currentExt);
-}, 250);
-}
-}
-function delExt() {
-if (!waitingForExt) return;
-currentExt = currentExt.slice(0, -1);
-extDisplay.textContent = currentExt || "---";
-}
-function checkExt() {
-if (!waitingForExt || !currentExt) return;
-if (activeContact && activeContact.extensiones && activeContact.extensiones[currentExt]) {
-reproducirExtension(activeContact.extensiones[currentExt], currentExt);
-} else {
-callStatus.textContent = "Extensión incorrecta";
-callStatus.classList.add("error");
-playTone(425, 425, 300);
-currentExt = "";
-extDisplay.textContent = "---";
-setTimeout(function() {
-if (waitingForExt) {
-callStatus.classList.remove("error");
-callStatus.textContent = "Marca una extensión...";
-}
-}, 1500);
-}
-}
-function reproducirExtension(archivoAudio, extNum) {
-waitingForExt = false;
-extBox.classList.remove("active");
-callerAvatar.style.display = "flex";
-callerTitle.textContent = activeContact.nombre + " (Ext. " + extNum + ")";
-clueAudio.src = archivoAudio;
-clueAudio.load();
-clueAudio.currentTime = 0;
-const p = clueAudio.play();
-if (p !== undefined) {
-p.then(function() {
-startCallTimer();
-clueAudio.onended = function() { setTimeout(endCall, 1000); };
-}).catch(function() {
-callStatus.textContent = "Error: No se encuentra " + archivoAudio;
-callStatus.classList.add("error");
-});
-}
-}
-function endCall() {
-clearInterval(ringInterval);
-clearInterval(timerInterval);
-clearTimeout(callTimeout);
-clueAudio.pause();
-clueAudio.onended = null;
-waitingForExt = false;
-activeContact = null;
-currentExt = "";
-extBox.classList.remove("active");
-callerAvatar.style.display = "flex";
-callScreen.classList.remove("active");
-callLogo.style.display = "none";
-aplicarFondoGeneral();
-currentNumber = "";
-displayEl.textContent = "";
-}
-document.addEventListener("keydown", function(e) {
-if (e.repeat) return;
-if (callScreen.classList.contains("active")) {
-if (e.key === "Escape") { endCall(); return; }
-if (waitingForExt) {
-if ("0123456789".includes(e.key)) pressExt(e.key);
-else if (e.key === "Backspace") delExt();
-else if (e.key === "Enter") checkExt();
-} else if (e.key === "Enter") {
-endCall();
-}
-return;
-}
-if ("0123456789*#".includes(e.key)) { press(e.key); }
-else if (e.key === "Backspace") { del(); }
-else if (e.key === "Enter") { startCall(); }
-});
-  </script>
+    "695799207": {
+      nombre: "¡Has caído! 🕺",
+      audio: "rickroll.mp3",
+      fondo: "",
+      logo: "",
+      emoji: "🕺"
+    }
+  };
+
+  let currentNumber = "", currentExt = "", activeContact = null, waitingForExt = false;
+  let audioCtx = null, ringInterval = null, timerInterval = null, callTimeout = null, seconds = 0;
+  const displayEl = document.getElementById("display"), callScreen = document.getElementById("callScreen"), callerTitle = document.getElementById("callerTitle"), callerAvatar = document.getElementById("callerAvatar"), callLogo = document.getElementById("callLogo"), callStatus = document.getElementById("callStatus"), clueAudio = document.getElementById("clueAudio"), extBox = document.getElementById("extBox"), extDisplay = document.getElementById("extDisplay");
+
+  function obtenerFondoHorarioEspana() {
+    try {
+      const horaEspana = parseInt(new Intl.DateTimeFormat('es-ES', {
+        timeZone: 'Europe/Madrid',
+        hour: '2-digit',
+        hour12: false
+      }).format(new Date()), 10);
+      return (horaEspana >= 21 || horaEspana < 8) ? FONDO_NOCHE : FONDO_DIA;
+    } catch (e) {
+      const h = new Date().getHours();
+      return (h >= 21 || h < 8) ? FONDO_NOCHE : FONDO_DIA;
+    }
+  }
+
+  function aplicarFondoGeneral() {
+    const fondoActual = obtenerFondoHorarioEspana();
+    document.body.style.backgroundImage = "url('" + fondoActual + "')";
+    return fondoActual;
+  }
+
+  aplicarFondoGeneral();
+  setInterval(aplicarFondoGeneral, 60000);
+
+  function playTone(f1, f2, d) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const o1 = audioCtx.createOscillator(), o2 = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o1.frequency.value = f1; o2.frequency.value = f2; g.gain.value = 0.08;
+      o1.connect(g); o2.connect(g); g.connect(audioCtx.destination);
+      o1.start(); o2.start();
+      setTimeout(function() { o1.stop(); o2.stop(); }, d);
+    } catch (e) {}
+  }
+
+  function animarBoton(el, esTecla) {
+    if (!el) return;
+    el.style.transform = "scale(0.92)";
+    if (esTecla) { el.style.background = "#f7e6ea"; el.style.borderColor = "#e8b4c0"; }
+    setTimeout(function() {
+      el.style.transform = "";
+      if (esTecla) { el.style.background = ""; el.style.borderColor = ""; }
+    }, 140);
+  }
+
+  function press(d) {
+    if (currentNumber.length >= 12) return;
+    currentNumber += d;
+    displayEl.textContent = currentNumber;
+    animarBoton(document.querySelector('.key[data-key="' + d + '"]'), true);
+
+    let f1 = 697, f2 = 1209;
+    if (d === "2") { f1 = 697; f2 = 1336; }
+    else if (d === "3") { f1 = 697; f2 = 1477; }
+    else if (d === "4") { f1 = 770; f2 = 1209; }
+    else if (d === "5") { f1 = 770; f2 = 1336; }
+    else if (d === "6") { f1 = 770; f2 = 1477; }
+    else if (d === "7") { f1 = 852; f2 = 1209; }
+    else if (d === "8") { f1 = 852; f2 = 1336; }
+    else if (d === "9") { f1 = 852; f2 = 1477; }
+    else if (d === "*") { f1 = 941; f2 = 1209; }
+    else if (d === "0") { f1 = 941; f2 = 1336; }
+    else if (d === "#") { f1 = 941; f2 = 1477; }
+    playTone(f1, f2, 110);
+  }
+
+  function del() {
+    currentNumber = currentNumber.slice(0, -1);
+    displayEl.textContent = currentNumber;
+    animarBoton(document.getElementById("delBtn"), false);
+  }
+
+  function startCall() {
+    if (!currentNumber) return;
+    animarBoton(document.getElementById("callBtn"), false);
+    const contacto = AGENDA[currentNumber];
+    activeContact = contacto || null;
+    waitingForExt = false;
+    extBox.classList.remove("active");
+    callerAvatar.style.display = "flex";
+    if (contacto) { clueAudio.src = contacto.audio; clueAudio.load(); }
+
+    const fondoActual = obtenerFondoHorarioEspana();
+    callScreen.style.backgroundImage = "url('" + fondoActual + "')";
+    callLogo.style.display = "none";
+    callerAvatar.textContent = contacto ? contacto.emoji : "📞";
+    callScreen.classList.add("active"); callStatus.classList.remove("error");
+    callerTitle.textContent = currentNumber; callStatus.textContent = "Llamando...";
+    playTone(425, 425, 800);
+    ringInterval = setInterval(function() { playTone(425, 425, 800); }, 2500);
+
+    callTimeout = setTimeout(function() {
+      clearInterval(ringInterval);
+      if (contacto) { connectStore(contacto); }
+      else { callStatus.textContent = "Este número no pertenece a ningún lugar de la aldea"; callStatus.classList.add("error"); playTone(425, 425, 300); setTimeout(endCall, 2500); }
+    }, 3000);
+  }
+
+  function connectStore(contacto) {
+    if (contacto.fondo) {
+      callScreen.style.backgroundImage = "url('" + contacto.fondo + "')";
+      document.body.style.backgroundImage = "url('" + contacto.fondo + "')";
+    }
+    if (contacto.logo) {
+      callLogo.src = contacto.logo;
+      callLogo.style.display = "block";
+    }
+    callerTitle.textContent = contacto.nombre; seconds = 0; callStatus.textContent = "00:00";
+    clueAudio.currentTime = 0;
+    const p = clueAudio.play();
+    if (p !== undefined) {
+      p.then(function() {
+        timerInterval = setInterval(function() {
+          seconds++;
+          const min = String(Math.floor(seconds / 60)).padStart(2, "0");
+          const sec = String(seconds % 60).padStart(2, "0");
+          callStatus.textContent = min + ":" + sec;
+        }, 1000);
+        clueAudio.onended = function() {
+          clearInterval(timerInterval);
+          if (contacto.extensiones) {
+            waitingForExt = true;
+            currentExt = "";
+            extDisplay.textContent = "---";
+            callerAvatar.style.display = "none";
+            callStatus.textContent = "Marca una extensión...";
+            extBox.classList.add("active");
+          } else {
+            setTimeout(endCall, 1000);
+          }
+        };
+      }).catch(function() { callStatus.textContent = "Error: No se encuentra " + contacto.audio; callStatus.classList.add("error"); });
+    }
+  }
+
+  function pressExt(d) {
+    if (!waitingForExt || currentExt.length >= 4) return;
+    playTone(770, 1336, 110);
+    currentExt += d;
+    extDisplay.textContent = currentExt;
+    if (activeContact && activeContact.extensiones && activeContact.extensiones[currentExt]) {
+      setTimeout(function() { playExtension(activeContact.extensiones[currentExt], currentExt); }, 250);
+    }
+  }
+
+  function delExt() {
+    if (!waitingForExt) return;
+    currentExt = currentExt.slice(0, -1);
+    extDisplay.textContent = currentExt || "---";
+  }
+
+  function checkExt() {
+    if (!waitingForExt || !currentExt) return;
+    if (activeContact && activeContact.extensiones && activeContact.extensiones[currentExt]) {
+      playExtension(activeContact.extensiones[currentExt], currentExt);
+    } else {
+      callStatus.textContent = "Extensión incorrecta";
+      callStatus.classList.add("error");
+      playTone(425, 425, 300);
+      currentExt = "";
+      extDisplay.textContent = "---";
+      setTimeout(function() {
+        if (waitingForExt) { callStatus.classList.remove("error"); callStatus.textContent = "Marca una extensión..."; }
+      }, 1500);
+    }
+  }
+
+  function playExtension(audioFile, extNum) {
+    waitingForExt = false;
+    extBox.classList.remove("active");
+    callerAvatar.style.display = "flex";
+    callerTitle.textContent = activeContact.nombre + " (Ext. " + extNum + ")";
+    clueAudio.src = audioFile;
+    clueAudio.load();
+    clueAudio.currentTime = 0;
+    seconds = 0;
+    callStatus.textContent = "00:00";
+    const p = clueAudio.play();
+    if (p !== undefined) {
+      p.then(function() {
+        timerInterval = setInterval(function() {
+          seconds++;
+          const min = String(Math.floor(seconds / 60)).padStart(2, "0");
+          const sec = String(seconds % 60).padStart(2, "0");
+          callStatus.textContent = min + ":" + sec;
+        }, 1000);
+        clueAudio.onended = function() { setTimeout(endCall, 1000); };
+      }).catch(function() { callStatus.textContent = "Error: No se encuentra " + audioFile; callStatus.classList.add("error"); });
+    }
+  }
+
+  function endCall() {
+    clearInterval(ringInterval); clearInterval(timerInterval); clearTimeout(callTimeout);
+    clueAudio.pause(); clueAudio.onended = null;
+    waitingForExt = false; activeContact = null; currentExt = "";
+    extBox.classList.remove("active"); callerAvatar.style.display = "flex";
+    callScreen.classList.remove("active");
+    callLogo.style.display = "none";
+    aplicarFondoGeneral();
+    currentNumber = ""; displayEl.textContent = "";
+  }
+
+  document.addEventListener("keydown", function(e) {
+    if (e.repeat) return;
+    if (callScreen.classList.contains("active")) {
+      if (e.key === "Escape") { endCall(); return; }
+      if (waitingForExt) {
+        if ("0123456789".includes(e.key)) pressExt(e.key);
+        else if (e.key === "Backspace") delExt();
+        else if (e.key === "Enter") checkExt();
+      } else if (e.key === "Enter") { endCall(); }
+      return;
+    }
+    if ("0123456789*#".includes(e.key)) { press(e.key); }
+    else if (e.key === "Backspace") { del(); }
+    else if (e.key === "Enter") { startCall(); }
+  });
+</script>
 </body>
 </html>
