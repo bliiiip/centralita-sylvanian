@@ -22,15 +22,22 @@
     .call-btn { width: 50px; height: 50px; border-radius: 50%; background: #7aa36f; border: 2.5px solid #ffffff; color: white; font-size: 21px; cursor: pointer; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 12px rgba(122, 163, 111, 0.4); }
     .call-btn:active { transform: scale(0.94); }
     .del-btn { background: rgba(255,255,255,0.85); border-radius: 50%; width: 38px; height: 38px; border: none; color: #8c7b6b; font-size: 15px; cursor: pointer; display: flex; justify-content: center; align-items: center; }
-    .call-screen { position: absolute; inset: 0; background-color: rgba(252, 246, 238, 0.9); background-size: cover; background-position: center; display: none; flex-direction: column; justify-content: space-between; align-items: center; padding: 22px 14px 20px; z-index: 10; text-align: center; }
+    .call-screen { position: absolute; inset: 0; background-color: rgba(252, 246, 238, 0.9); background-size: cover; background-position: center; display: none; flex-direction: column; justify-content: space-between; align-items: center; padding: 18px 14px 16px; z-index: 10; text-align: center; }
     .call-screen.active { display: flex; }
     .call-overlay { position: absolute; inset: 0; background: rgba(255, 250, 244, 0.62); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); z-index: -1; }
-    .call-logo { max-height: 44px; max-width: 82%; object-fit: contain; margin-bottom: 8px; display: none; }
-    .caller-avatar { width: 70px; height: 70px; border-radius: 50%; background: #fff0f3; display: flex; justify-content: center; align-items: center; font-size: 34px; margin-bottom: 8px; border: 3px solid #ffffff; box-shadow: 0 6px 18px rgba(217, 130, 150, 0.25); }
+    .call-logo { max-height: 40px; max-width: 82%; object-fit: contain; margin-bottom: 6px; display: none; }
+    .caller-avatar { width: 66px; height: 66px; border-radius: 50%; background: #fff0f3; display: flex; justify-content: center; align-items: center; font-size: 32px; margin-bottom: 6px; border: 3px solid #ffffff; box-shadow: 0 6px 18px rgba(217, 130, 150, 0.25); }
     .caller-name { font-size: 17px; font-weight: 700; color: #4a3f35; margin-bottom: 6px; }
     .call-status { font-size: 13px; color: #587d4e; font-weight: 600; padding: 4px 12px; background: rgba(255,255,255,0.88); border-radius: 20px; }
     .call-status.error { color: #c95b5b; }
-    .end-btn { width: 52px; height: 52px; border-radius: 50%; background: #e07a8c; border: 2.5px solid #ffffff; color: white; font-size: 22px; cursor: pointer; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 12px rgba(224, 122, 140, 0.4); }
+    .ext-box { display: none; flex-direction: column; align-items: center; width: 100%; margin: 4px 0; }
+    .ext-box.active { display: flex; }
+    .ext-display { font-size: 16px; font-weight: 700; letter-spacing: 3px; color: #4a3f35; background: rgba(255,255,255,0.88); padding: 2px 12px; border-radius: 12px; min-height: 24px; min-width: 74px; margin-bottom: 6px; border: 1px solid #e6d7c3; }
+    .ext-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; width: 100%; max-width: 145px; justify-items: center; }
+    .ext-key { width: 35px; height: 35px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); border: 1.5px solid #eadbc8; color: #4a3f35; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; }
+    .ext-key:active { background: #f7e6ea; border-color: #e8b4c0; transform: scale(0.92); }
+    .ext-key.clear { font-size: 12px; color: #8c7b6b; }
+    .end-btn { width: 52px; height: 52px; border-radius: 50%; background: #e07a8c; border: 2.5px solid #ffffff; color: white; font-size: 22px; cursor: pointer; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 12px rgba(224, 122, 140, 0.4); flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -63,10 +70,27 @@
   <div class="call-screen" id="callScreen">
     <div class="call-overlay"></div>
     <div style="display:flex; flex-direction:column; align-items:center; width:100%;">
-      <img id="callLogo" src="" alt="Logo Sitio" class="call-logo">
+      <img id="callLogo" src="" alt="Logo Sitio" class="call-logo" onerror="this.style.display='none'">
       <div class="caller-avatar" id="callerAvatar">📞</div>
       <div class="caller-name" id="callerTitle">Llamando...</div>
       <div class="call-status" id="callStatus">Conectando con la aldea...</div>
+    </div>
+    <div class="ext-box" id="extBox">
+      <div class="ext-display" id="extDisplay">---</div>
+      <div class="ext-keypad">
+        <button type="button" class="ext-key" onclick="pressExt('1')">1</button>
+        <button type="button" class="ext-key" onclick="pressExt('2')">2</button>
+        <button type="button" class="ext-key" onclick="pressExt('3')">3</button>
+        <button type="button" class="ext-key" onclick="pressExt('4')">4</button>
+        <button type="button" class="ext-key" onclick="pressExt('5')">5</button>
+        <button type="button" class="ext-key" onclick="pressExt('6')">6</button>
+        <button type="button" class="ext-key" onclick="pressExt('7')">7</button>
+        <button type="button" class="ext-key" onclick="pressExt('8')">8</button>
+        <button type="button" class="ext-key" onclick="pressExt('9')">9</button>
+        <button type="button" class="ext-key clear" onclick="delExt()">⌫</button>
+        <button type="button" class="ext-key" onclick="pressExt('0')">0</button>
+        <button type="button" class="ext-key clear" onclick="checkExt()">✓</button>
+      </div>
     </div>
     <button type="button" class="end-btn" onclick="endCall()">📵</button>
   </div>
@@ -85,7 +109,17 @@
       audio: "floristeria.mp3",
       fondo: "fondo-floristeria.jpg",
       logo: "logo-floristeria.png",
-      emoji: "💐"
+      emoji: "💐",
+      extensiones: {
+        "207": "pedido207.mp3"
+      }
+    },
+    "5559275": {
+      nombre: "Peluquería Aldea Sylvanian",
+      audio: "peluqueria.mp3",
+      fondo: "fondo-peluqueria.jpg",
+      logo: "logo-peluqueria.png",
+      emoji: "✂️"
     },
     "695799207": {
       nombre: "¡Has caído! 🕺",
@@ -98,8 +132,9 @@
   };
   // =========================================================
 
-  let currentNumber = "", audioCtx = null, ringInterval = null, timerInterval = null, callTimeout = null, seconds = 0;
-  const displayEl = document.getElementById("display"), callScreen = document.getElementById("callScreen"), callerTitle = document.getElementById("callerTitle"), callerAvatar = document.getElementById("callerAvatar"), callLogo = document.getElementById("callLogo"), callStatus = document.getElementById("callStatus"), clueAudio = document.getElementById("clueAudio");
+  let currentNumber = "", currentExt = "", activeContact = null, waitingForExt = false;
+  let audioCtx = null, ringInterval = null, timerInterval = null, callTimeout = null, seconds = 0;
+  const displayEl = document.getElementById("display"), callScreen = document.getElementById("callScreen"), callerTitle = document.getElementById("callerTitle"), callerAvatar = document.getElementById("callerAvatar"), callLogo = document.getElementById("callLogo"), callStatus = document.getElementById("callStatus"), clueAudio = document.getElementById("clueAudio"), extBox = document.getElementById("extBox"), extDisplay = document.getElementById("extDisplay");
 
   function obtenerFondoHorarioEspana() {
     try {
@@ -178,6 +213,10 @@
     if (!currentNumber) return;
     animarBoton(document.getElementById("callBtn"), false);
     const contacto = AGENDA[currentNumber];
+    activeContact = contacto || null;
+    waitingForExt = false;
+    extBox.classList.remove("active");
+    callerAvatar.style.display = "flex";
     if (contacto) { clueAudio.src = contacto.audio; clueAudio.load(); }
 
     const fondoActual = obtenerFondoHorarioEspana();
@@ -214,14 +253,83 @@
           seconds++;
           callStatus.textContent = `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
         }, 1000);
-        clueAudio.onended = () => setTimeout(endCall, 1000);
+        clueAudio.onended = () => {
+          clearInterval(timerInterval);
+          if (contacto.extensiones) {
+            waitingForExt = true;
+            currentExt = "";
+            extDisplay.textContent = "---";
+            callerAvatar.style.display = "none";
+            callStatus.textContent = "Marca una extensión...";
+            extBox.classList.add("active");
+          } else {
+            setTimeout(endCall, 1000);
+          }
+        };
       }).catch(() => { callStatus.textContent = `Error: No se encuentra ${contacto.audio}`; callStatus.classList.add("error"); });
+    }
+  }
+
+  function pressExt(d) {
+    if (!waitingForExt || currentExt.length >= 4) return;
+    playTone(770, 1336, 110);
+    currentExt += d;
+    extDisplay.textContent = currentExt;
+    if (activeContact && activeContact.extensiones && activeContact.extensiones[currentExt]) {
+      setTimeout(() => playExtension(activeContact.extensiones[currentExt], currentExt), 250);
+    }
+  }
+
+  function delExt() {
+    if (!waitingForExt) return;
+    currentExt = currentExt.slice(0, -1);
+    extDisplay.textContent = currentExt || "---";
+  }
+
+  function checkExt() {
+    if (!waitingForExt || !currentExt) return;
+    if (activeContact && activeContact.extensiones && activeContact.extensiones[currentExt]) {
+      playExtension(activeContact.extensiones[currentExt], currentExt);
+    } else {
+      callStatus.textContent = "Extensión incorrecta";
+      callStatus.classList.add("error");
+      playTone(425, 425, 300);
+      currentExt = "";
+      extDisplay.textContent = "---";
+      setTimeout(() => {
+        if (waitingForExt) { callStatus.classList.remove("error"); callStatus.textContent = "Marca una extensión..."; }
+      }, 1500);
+    }
+  }
+
+  function playExtension(audioFile, extNum) {
+    waitingForExt = false;
+    extBox.classList.remove("active");
+    callerAvatar.style.display = "flex";
+    callerTitle.textContent = `${activeContact.nombre} (Ext. ${extNum})`;
+    clueAudio.src = audioFile;
+    clueAudio.load();
+    clueAudio.currentTime = 0;
+    seconds = 0;
+    callStatus.textContent = "00:00";
+    const p = clueAudio.play();
+    if (p !== undefined) {
+      p.then(() => {
+        timerInterval = setInterval(() => {
+          seconds++;
+          callStatus.textContent = `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
+        }, 1000);
+        clueAudio.onended = () => setTimeout(endCall, 1000);
+      }).catch(() => { callStatus.textContent = `Error: No se encuentra ${audioFile}`; callStatus.classList.add("error"); });
     }
   }
 
   function endCall() {
     clearInterval(ringInterval); clearInterval(timerInterval); clearTimeout(callTimeout);
-    clueAudio.pause(); callScreen.classList.remove("active");
+    clueAudio.pause(); clueAudio.onended = null;
+    waitingForExt = false; activeContact = null; currentExt = "";
+    extBox.classList.remove("active"); callerAvatar.style.display = "flex";
+    callScreen.classList.remove("active");
     callLogo.style.display = "none";
     aplicarFondoGeneral();
     currentNumber = ""; displayEl.textContent = "";
@@ -230,7 +338,12 @@
   document.addEventListener("keydown", function(e) {
     if (e.repeat) return;
     if (callScreen.classList.contains("active")) {
-      if (e.key === "Escape" || e.key === "Enter") endCall();
+      if (e.key === "Escape") { endCall(); return; }
+      if (waitingForExt) {
+        if ("0123456789".includes(e.key)) pressExt(e.key);
+        else if (e.key === "Backspace") delExt();
+        else if (e.key === "Enter") checkExt();
+      } else if (e.key === "Enter") { endCall(); }
       return;
     }
     if ("0123456789*#".includes(e.key)) { press(e.key); }
