@@ -7,7 +7,7 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; user-select: none; }
     body { background: #f4efe6 center/cover no-repeat fixed; color: #4a3f35; display: flex; justify-content: center; align-items: center; min-height: 100dvh; padding: 12px; transition: background-image 0.5s ease; }
-    .phone { width: 84%; max-width: 280px; height: auto; min-height: 430px; gap: 6px; background: rgba(255, 252, 247, 0.58); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; flex-direction: column; justify-content: center; padding: 14px 12px; border-radius: 26px; box-shadow: 0 12px 32px rgba(92, 74, 56, 0.25); border: 2.5px solid rgba(255, 255, 255, 0.9); position: relative; overflow: hidden; }
+    .phone { width: 84%; max-width: 280px; height: auto; gap: 6px; background: rgba(255, 252, 247, 0.58); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; flex-direction: column; justify-content: center; padding: 14px 12px; border-radius: 26px; box-shadow: 0 12px 32px rgba(92, 74, 56, 0.25); border: 2.5px solid rgba(255, 255, 255, 0.9); position: relative; overflow: hidden; }
     .display { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px; }
     .logo-img { max-height: 54px; max-width: 85%; object-fit: contain; margin: 0; }
     .brand-tag { font-size: 9px; text-transform: uppercase; letter-spacing: 1.2px; color: #6f8760; font-weight: 700; margin: 0; background: rgba(255,255,255,0.88); padding: 2px 8px; border-radius: 20px; }
@@ -22,25 +22,22 @@
     .call-btn { width: 50px; height: 50px; border-radius: 50%; background: #7aa36f; border: 2.5px solid #ffffff; color: white; font-size: 21px; cursor: pointer; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 12px rgba(122, 163, 111, 0.4); }
     .call-btn:active { transform: scale(0.94); }
     .del-btn { background: rgba(255,255,255,0.85); border-radius: 50%; width: 38px; height: 38px; border: none; color: #8c7b6b; font-size: 15px; cursor: pointer; display: flex; justify-content: center; align-items: center; }
-
     .call-screen { position: absolute; inset: 0; background-color: rgba(252, 246, 238, 0.9); background-size: cover; background-position: center; display: none; flex-direction: column; justify-content: space-between; align-items: center; padding: 16px 12px 14px; z-index: 10; text-align: center; }
     .call-screen.active { display: flex; }
-    .call-overlay { position: absolute; inset: 0; background: rgba(255, 250, 244, 0.68); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: -1; }
-    .call-logo { max-height: 36px; max-width: 80%; object-fit: contain; margin-bottom: 4px; display: none; }
-    .caller-avatar { width: 58px; height: 58px; border-radius: 50%; background: #fff0f3; display: flex; justify-content: center; align-items: center; font-size: 28px; margin-bottom: 4px; border: 2.5px solid #ffffff; box-shadow: 0 4px 14px rgba(217, 130, 150, 0.25); transition: all 0.2s; }
-    .caller-name { font-size: 15px; font-weight: 700; color: #4a3f35; margin-bottom: 4px; }
-    .call-status { font-size: 12px; color: #587d4e; font-weight: 600; padding: 3px 10px; background: rgba(255,255,255,0.9); border-radius: 20px; }
+    .call-overlay { position: absolute; inset: 0; background: rgba(255, 250, 244, 0.65); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); z-index: -1; }
+    .call-logo { max-height: 36px; max-width: 82%; object-fit: contain; margin-bottom: 6px; display: none; }
+    .caller-avatar { width: 64px; height: 64px; border-radius: 50%; background: #fff0f3; display: flex; justify-content: center; align-items: center; font-size: 32px; margin-bottom: 6px; border: 3px solid #ffffff; box-shadow: 0 6px 18px rgba(217, 130, 150, 0.25); }
+    .caller-name { font-size: 16px; font-weight: 700; color: #4a3f35; margin-bottom: 4px; }
+    .call-status { font-size: 12px; color: #587d4e; font-weight: 600; padding: 4px 12px; background: rgba(255,255,255,0.88); border-radius: 20px; }
     .call-status.error { color: #c95b5b; }
-
     .ext-box { display: none; flex-direction: column; align-items: center; width: 100%; margin: 4px 0; }
     .ext-box.active { display: flex; }
-    .ext-display { font-size: 17px; font-weight: 700; letter-spacing: 3px; color: #4a3f35; background: rgba(255,255,255,0.85); padding: 2px 12px; border-radius: 12px; min-height: 24px; min-width: 74px; margin-bottom: 6px; border: 1px solid #e6d7c3; }
+    .ext-display { font-size: 16px; font-weight: 700; letter-spacing: 3px; color: #4a3f35; background: rgba(255,255,255,0.88); padding: 2px 12px; border-radius: 12px; min-height: 24px; min-width: 74px; margin-bottom: 6px; border: 1px solid #e6d7c3; }
     .ext-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; width: 100%; max-width: 145px; justify-items: center; }
-    .ext-key { width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); border: 1.5px solid #eadbc8; color: #4a3f35; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 4px rgba(92, 74, 56, 0.1); }
+    .ext-key { width: 35px; height: 35px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); border: 1.5px solid #eadbc8; color: #4a3f35; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; }
     .ext-key:active { background: #f7e6ea; border-color: #e8b4c0; transform: scale(0.92); }
     .ext-key.clear { font-size: 12px; color: #8c7b6b; }
-
-    .end-btn { width: 48px; height: 48px; border-radius: 50%; background: #e07a8c; border: 2.5px solid #ffffff; color: white; font-size: 20px; cursor: pointer; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 12px rgba(224, 122, 140, 0.4); flex-shrink: 0; }
+    .end-btn { width: 50px; height: 50px; border-radius: 50%; background: #e07a8c; border: 2.5px solid #ffffff; color: white; font-size: 21px; cursor: pointer; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 12px rgba(224, 122, 140, 0.4); flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -70,7 +67,6 @@
     <button type="button" class="call-btn" id="callBtn" onclick="startCall()">📞</button>
     <button type="button" class="del-btn" id="delBtn" onclick="del()">⌫</button>
   </div>
-
   <div class="call-screen" id="callScreen">
     <div class="call-overlay"></div>
     <div style="display:flex; flex-direction:column; align-items:center; width:100%;">
@@ -79,7 +75,6 @@
       <div class="caller-name" id="callerTitle">Llamando...</div>
       <div class="call-status" id="callStatus">Conectando con la aldea...</div>
     </div>
-
     <div class="ext-box" id="extBox">
       <div class="ext-display" id="extDisplay">---</div>
       <div class="ext-keypad">
@@ -97,36 +92,32 @@
         <button type="button" class="ext-key clear" onclick="checkExt()">✓</button>
       </div>
     </div>
-
     <button type="button" class="end-btn" onclick="endCall()">📵</button>
   </div>
 </div>
 <audio id="clueAudio" preload="auto"></audio>
 <script>
-  // =========================================================
-  // CONFIGURACIÓN DE FONDOS DÍA/NOCHE Y AGENDA DE LA ALDEA
-  // =========================================================
-  const FONDO_DIA = "dia.jpg";     // De 08:00 a 20:59 (hora española)
-  const FONDO_NOCHE = "noche.jpg"; // De 21:00 a 07:59 (hora española)
+  const FONDO_DIA = "dia.jpg";
+  const FONDO_NOCHE = "noche.jpg";
 
   const AGENDA = {
     "5551985": {
-nombre: "Floristería Aldea Sylvanian",
-audio: "floristeria.mp3",
-fondo: "fondo-floristeria.jpg",
-logo: "logo-floristeria.png",
-emoji: "💐",
-extensiones: {
-"207": "pedido207.mp3"
-}
-},
-"5559275": {
-nombre: "Peluquería Aldea Sylvanian",
-audio: "peluqueria.mp3",
-fondo: "fondo-peluqueria.jpg",
-logo: "logo-peluqueria.png",
-emoji: "💇‍♀️"
-},
+      nombre: "Floristería Aldea Sylvanian",
+      audio: "floristeria.mp3",
+      fondo: "fondo-floristeria.jpg",
+      logo: "logo-floristeria.png",
+      emoji: "💐",
+      extensiones: {
+        "207": "pedido207.mp3"
+      }
+    },
+    "5559275": {
+      nombre: "Peluquería Aldea Sylvanian",
+      audio: "peluqueria.mp3",
+      fondo: "fondo-peluqueria.jpg",
+      logo: "logo-peluqueria.png",
+      emoji: "✂️"
+    },
 "695799207": {
 nombre: "¡Has caído! 🕺",
 audio: "rickroll.mp3",
@@ -135,7 +126,6 @@ logo: "",
 emoji: "🕺"
 }
 };
-// =========================================================
 let currentNumber = "", currentExt = "", activeContact = null, waitingForExt = false;
 let audioCtx = null, ringInterval = null, timerInterval = null, callTimeout = null, seconds = 0;
 const displayEl = document.getElementById("display");
@@ -162,7 +152,7 @@ return (h >= 21 || h < 8) ? FONDO_NOCHE : FONDO_DIA;
 }
 function aplicarFondoGeneral() {
 const fondoActual = obtenerFondoHorarioEspana();
-document.body.style.backgroundImage = url('${fondoActual}');
+document.body.style.backgroundImage = "url('" + fondoActual + "')";
 return fondoActual;
 }
 aplicarFondoGeneral();
@@ -175,7 +165,7 @@ const o1 = audioCtx.createOscillator(), o2 = audioCtx.createOscillator(), g = au
 o1.frequency.value = f1; o2.frequency.value = f2; g.gain.value = 0.08;
 o1.connect(g); o2.connect(g); g.connect(audioCtx.destination);
 o1.start(); o2.start();
-setTimeout(() => { o1.stop(); o2.stop(); }, d);
+setTimeout(function() { o1.stop(); o2.stop(); }, d);
 } catch (e) {}
 }
 function playDtmfDigit(d) {
@@ -197,7 +187,7 @@ function animarBoton(el, esTecla) {
 if (!el) return;
 el.style.transform = "scale(0.92)";
 if (esTecla) { el.style.background = "#f7e6ea"; el.style.borderColor = "#e8b4c0"; }
-setTimeout(() => {
+setTimeout(function() {
 el.style.transform = "";
 if (esTecla) { el.style.background = ""; el.style.borderColor = ""; }
 }, 140);
@@ -206,7 +196,7 @@ function press(d) {
 if (currentNumber.length >= 12) return;
 currentNumber += d;
 displayEl.textContent = currentNumber;
-animarBoton(document.querySelector(.key[data-key="${d}"]), true);
+animarBoton(document.querySelector('.key[data-key="' + d + '"]'), true);
 playDtmfDigit(d);
 }
 function del() {
@@ -224,14 +214,16 @@ extBox.classList.remove("active");
 callerAvatar.style.display = "flex";
 if (contacto) { clueAudio.src = contacto.audio; clueAudio.load(); }
 const fondoActual = obtenerFondoHorarioEspana();
-callScreen.style.backgroundImage = url('${fondoActual}');
+callScreen.style.backgroundImage = "url('" + fondoActual + "')";
 callLogo.style.display = "none";
 callerAvatar.textContent = contacto ? contacto.emoji : "📞";
-callScreen.classList.add("active"); callStatus.classList.remove("error");
-callerTitle.textContent = currentNumber; callStatus.textContent = "Llamando...";
+callScreen.classList.add("active");
+callStatus.classList.remove("error");
+callerTitle.textContent = currentNumber;
+callStatus.textContent = "Llamando...";
 playTone(425, 425, 800);
-ringInterval = setInterval(() => playTone(425, 425, 800), 2500);
-callTimeout = setTimeout(() => {
+ringInterval = setInterval(function() { playTone(425, 425, 800); }, 2500);
+callTimeout = setTimeout(function() {
 clearInterval(ringInterval);
 if (contacto) { connectStore(contacto); }
 else {
@@ -247,15 +239,17 @@ clearInterval(timerInterval);
 seconds = 0;
 callStatus.classList.remove("error");
 callStatus.textContent = "00:00";
-timerInterval = setInterval(() => {
+timerInterval = setInterval(function() {
 seconds++;
-callStatus.textContent = ${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')};
+const min = String(Math.floor(seconds / 60)).padStart(2, "0");
+const sec = String(seconds % 60).padStart(2, "0");
+callStatus.textContent = min + ":" + sec;
 }, 1000);
 }
 function connectStore(contacto) {
 if (contacto.fondo) {
-callScreen.style.backgroundImage = url('${contacto.fondo}');
-document.body.style.backgroundImage = url('${contacto.fondo}');
+callScreen.style.backgroundImage = "url('" + contacto.fondo + "')";
+document.body.style.backgroundImage = "url('" + contacto.fondo + "')";
 }
 if (contacto.logo) {
 callLogo.src = contacto.logo;
@@ -265,9 +259,9 @@ callerTitle.textContent = contacto.nombre;
 clueAudio.currentTime = 0;
 const p = clueAudio.play();
 if (p !== undefined) {
-p.then(() => {
+p.then(function() {
 startCallTimer();
-clueAudio.onended = () => {
+clueAudio.onended = function() {
 clearInterval(timerInterval);
 if (contacto.extensiones && Object.keys(contacto.extensiones).length > 0) {
 mostrarTecladoExtension();
@@ -275,8 +269,8 @@ mostrarTecladoExtension();
 setTimeout(endCall, 1000);
 }
 };
-}).catch(() => {
-callStatus.textContent = Error: No se encuentra ${contacto.audio};
+}).catch(function() {
+callStatus.textContent = "Error: No se encuentra " + contacto.audio;
 callStatus.classList.add("error");
 });
 }
@@ -296,7 +290,9 @@ playDtmfDigit(d);
 currentExt += d;
 extDisplay.textContent = currentExt;
 if (activeContact && activeContact.extensiones && activeContact.extensiones[currentExt]) {
-setTimeout(() => reproducirExtension(activeContact.extensiones[currentExt], currentExt), 250);
+setTimeout(function() {
+reproducirExtension(activeContact.extensiones[currentExt], currentExt);
+}, 250);
 }
 }
 function delExt() {
@@ -314,7 +310,7 @@ callStatus.classList.add("error");
 playTone(425, 425, 300);
 currentExt = "";
 extDisplay.textContent = "---";
-setTimeout(() => {
+setTimeout(function() {
 if (waitingForExt) {
 callStatus.classList.remove("error");
 callStatus.textContent = "Marca una extensión...";
@@ -326,17 +322,17 @@ function reproducirExtension(archivoAudio, extNum) {
 waitingForExt = false;
 extBox.classList.remove("active");
 callerAvatar.style.display = "flex";
-callerTitle.textContent = ${activeContact.nombre} (Ext. ${extNum});
+callerTitle.textContent = activeContact.nombre + " (Ext. " + extNum + ")";
 clueAudio.src = archivoAudio;
 clueAudio.load();
 clueAudio.currentTime = 0;
 const p = clueAudio.play();
 if (p !== undefined) {
-p.then(() => {
+p.then(function() {
 startCallTimer();
-clueAudio.onended = () => setTimeout(endCall, 1000);
-}).catch(() => {
-callStatus.textContent = Error: No se encuentra ${archivoAudio};
+clueAudio.onended = function() { setTimeout(endCall, 1000); };
+}).catch(function() {
+callStatus.textContent = "Error: No se encuentra " + archivoAudio;
 callStatus.classList.add("error");
 });
 }
@@ -375,3 +371,6 @@ if ("0123456789*#".includes(e.key)) { press(e.key); }
 else if (e.key === "Backspace") { del(); }
 else if (e.key === "Enter") { startCall(); }
 });
+  </script>
+</body>
+</html>
