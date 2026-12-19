@@ -74,7 +74,7 @@
   <div class="call-screen" id="callScreen">
     <div class="call-overlay"></div>
     <div style="display:flex; flex-direction:column; align-items:center; width:100%;">
-      <img id="callLogo" src="" alt="Logo Sitio" class="call-logo">
+      <img id="callLogo" src="" alt="Logo Sitio" class="call-logo" onerror="this.style.display='none'">
       <div class="caller-avatar" id="callerAvatar">📞</div>
       <div class="caller-name" id="callerTitle">Llamando...</div>
       <div class="call-status" id="callStatus">Conectando con la aldea...</div>
@@ -111,14 +111,21 @@
 
   const AGENDA = {
     "5551985": {
-      nombre: "Floristería Aldea Sylvanian",
-      audio: "floristeria.mp3",
+nombre: "Floristería Aldea Sylvanian",
+audio: "floristeria.mp3",
 fondo: "fondo-floristeria.jpg",
 logo: "logo-floristeria.png",
 emoji: "💐",
 extensiones: {
 "207": "pedido207.mp3"
 }
+},
+"5559275": {
+nombre: "Peluquería Aldea Sylvanian",
+audio: "peluqueria.mp3",
+fondo: "fondo-peluqueria.jpg",
+logo: "logo-peluqueria.png",
+emoji: "💇‍♀️"
 },
 "695799207": {
 nombre: "¡Has caído! 🕺",
@@ -368,4 +375,3 @@ if ("0123456789*#".includes(e.key)) { press(e.key); }
 else if (e.key === "Backspace") { del(); }
 else if (e.key === "Enter") { startCall(); }
 });
-
